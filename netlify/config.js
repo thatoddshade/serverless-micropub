@@ -19,8 +19,8 @@ export const micropub = new Micropub({
 	store,
 	me: ME,
 	tokenEndpoint: TOKEN_ENDPOINT,
-	// contentDir: 'src',
-	// mediaDir: 'uploads',
+	contentDir: 'test',
+	mediaDir: 'static/media',
 	// https://micropub.spec.indieweb.org/#configuration
 	config: {
 		// 'media-endpoint': 'https://micropub.example.com/media',
@@ -42,17 +42,17 @@ export const micropub = new Micropub({
 		// 	{ type: 'game', name: 'Game' },
 		// ],
 	},
-	// formatSlug: (type, filename) => {
-	// 	const typeToSlug = {
-	// 		like: 'likes',
-	// 		bookmark: 'bookmarks',
-	// 		rsvp: 'rsvp',
-	// 		article: 'articles',
-	// 		watch: 'watched',
-	// 		read: 'read',
-	// 		listen: 'listen',
-	// 		play: 'play'
-	// 	}
-	// 	return `${typeToSlug[type] || 'notes'}/${filename}`
-	// },
+	formatSlug: (type, filename) => {
+		const typeToSlug = {
+			like: 'like',
+			bookmark: 'bookmark',
+			rsvp: 'rsvp',
+			article: '',
+			watch: 'watch',
+			read: 'read',
+			listen: 'listen',
+			play: 'play'
+		}
+		return `${typeToSlug[type] || ''}-${filename}`
+	},
 })
