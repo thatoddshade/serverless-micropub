@@ -19,7 +19,7 @@ export const micropub = new Micropub({
 	store,
 	me: ME,
 	tokenEndpoint: TOKEN_ENDPOINT,
-	contentDir: 'test',
+	contentDir: 'static/test',
 	mediaDir: 'static/media',
 	// https://micropub.spec.indieweb.org/#configuration
 	config: {
@@ -44,15 +44,15 @@ export const micropub = new Micropub({
 	},
 	formatSlug: (type, filename) => {
 		const typeToSlug = {
-			like: 'like',
-			bookmark: 'bookmark',
-			rsvp: 'rsvp',
+			like: 'like-',
+			bookmark: 'bookmark-',
+			rsvp: 'rsvp-',
 			article: '',
-			watch: 'watch',
-			read: 'read',
-			listen: 'listen',
-			play: 'play'
+			watch: 'watch-',
+			read: 'read-',
+			listen: 'listen-',
+			play: 'play-'
 		}
-		return `${typeToSlug[type] || ''}-${filename}`
+		return `test/${typeToSlug[type] || ''}${filename}`
 	},
 })
